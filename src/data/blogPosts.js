@@ -6,7 +6,6 @@ export const posts = [
         date: '2026-12-22',
         dateLabel: '22 dic 2026',
         excerpt: 'De pequeño no lo entendí. De mayor llené una base kilométrica de cofres y acabé forjando la Zenith.',
-        cover: '/assets/blog/terraria-espada-zenith/base-cofres.png',
         readingMin: 4,
         color: 'pla',
         titular: ['ZENITH', 'LA ESPADA', 'DE TERRARIA'],

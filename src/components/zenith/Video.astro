@@ -1,0 +1,14 @@
+---
+// Vídeo de YouTube incrustado a todo el ancho. Usa el dominio sin cookies hasta que se le da al play.
+interface Props {
+    id: string;
+    titulo: string;
+    pie: string;
+}
+const { id, titulo, pie } = Astro.props;
+---
+
+<figure class="video">
+    <iframe src={`https://www.youtube-nocookie.com/embed/${id}?rel=0`} title={titulo} loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+    <figcaption>{pie}</figcaption>
+</figure>

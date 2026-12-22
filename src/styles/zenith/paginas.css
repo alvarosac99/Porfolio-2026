@@ -76,3 +76,4 @@
 .visor::backdrop{background:#17121de6}
 .visor img{display:block;max-width:94vw;max-height:94svh;cursor:zoom-in}.visor img.grande{max-width:none;max-height:none;cursor:zoom-out}
 .nada{padding:40px 0 90px;font-size:20px}
+.lectura figure.video{grid-column:1/-1;margin:1.4em 0 2.2em}.lectura .video iframe{display:block;width:100%;aspect-ratio:16/9;max-height:82svh;border:0;background:#17121d}
