@@ -20,6 +20,7 @@ const categoryLabel = { tech: 'Tech', juegos: 'Juegos' };
 
     <main class="flex-grow w-full px-5 md:px-10 lg:px-16 py-12 md:py-16">
         <div class="max-w-[1200px] mx-auto">
+            <h1 class="text-[28px] md:text-[36px] font-bold leading-[1.2] mb-4">Últimos artículos</h1>
             <p class="text-[15px] text-[var(--blog-ink-muted)] max-w-[540px] mb-12">
                 Videojuegos y crítica sin filtros, y lo técnico explicado sin humo. Un blog, dos obsesiones.
             </p>
@@ -46,7 +47,7 @@ const categoryLabel = { tech: 'Tech', juegos: 'Juegos' };
                                     </>
                                 )}
                             </div>
-                            <h1 class="text-[28px] md:text-[40px] font-bold leading-[1.2]">{featured.title}</h1>
+                            <h2 class="text-[28px] md:text-[40px] font-bold leading-[1.2]">{featured.title}</h2>
                             <p class="text-[16px] text-[var(--blog-ink-muted)] leading-[1.5] max-w-[620px]">{featured.excerpt}</p>
                         </div>
                     </a>
@@ -71,6 +72,7 @@ const categoryLabel = { tech: 'Tech', juegos: 'Juegos' };
                                         )}
                                     </div>
                                     <h2 class="text-[18px] md:text-[20px] font-semibold leading-snug mt-2">{post.title}</h2>
+                                    <p class="text-[14px] text-[var(--blog-ink-muted)] leading-[1.5] mt-2">{post.excerpt}</p>
                                 </a>
                             ))}
                         </div>

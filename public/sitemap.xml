@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://zenithseed.dev/</loc><changefreq>weekly</changefreq><priority>1.0</priority></url>
+  <url><loc>https://zenithseed.dev/porfolio</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://zenithseed.dev/blog</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://zenithseed.dev/blog/majoras-mask-me-formo</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://zenithseed.dev/blog/automatizar-linkedin-con-ia</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://zenithseed.dev/projects/games</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://zenithseed.dev/projects/minecraft</loc><changefreq>monthly</changefreq><priority>0.5</priority></url>
+</urlset>
