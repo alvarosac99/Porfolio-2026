@@ -36,12 +36,6 @@ function objetivosTec(ya) {
 }
 $("tec").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; elegida = b.id.slice(2); for (const x of $$("#tec button")) x.setAttribute("aria-pressed", x === b); $("op").textContent = TEC[elegida]; objetivosTec(); despertar(); });
 
-/* ---------- Nota adhesiva ---------- */
-{ const n = $("nota"); let x = 0, y = 0, g = null;
-  n.addEventListener("pointerdown", e => { g = [e.clientX - x, e.clientY - y]; n.setPointerCapture(e.pointerId); n.style.setProperty("--r", "1deg"); });
-  n.addEventListener("pointermove", e => { if (!g) return; x = e.clientX - g[0]; y = e.clientY - g[1]; n.style.setProperty("--x", x + "px"); n.style.setProperty("--y", y + "px"); });
-  const f = () => { g = null; n.style.setProperty("--r", "-5deg"); }; n.addEventListener("pointerup", f); n.addEventListener("pointercancel", f); }
-
 /* ---------- Medidas ---------- */
 const nombre = new Esquiva($("nombre")), cierre = new Esquiva($("cierre")), fits = $$(".fit"), paneles = $$(".panel").map(el => ({ el, l: [...el.children].filter(c => !c.classList.contains("vh")), f: [...el.querySelectorAll(".fit")], act: false, t0: 0 }));
 const N = paneles.length, hitos = $("hitos"), orb = $("orb");

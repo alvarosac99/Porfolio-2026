@@ -26,20 +26,16 @@
 .calma .track{height:auto}.calma .stage{position:static;height:auto;padding:90px clamp(18px,3.4vw,56px) 20px}.calma .stage>svg{display:none}
 .calma .panel{position:static;visibility:visible;width:min(100%,520px);margin-bottom:80px}.calma .parada{display:none}
 
-.quien{position:relative;z-index:3;padding-block:clamp(100px,18vh,190px) 0;display:grid;grid-template-columns:minmax(0,8fr) minmax(0,3fr);gap:48px clamp(32px,6vw,110px)}
+.quien{position:relative;z-index:3;padding-block:clamp(100px,18vh,190px) 0;max-width:1240px}
 .quien .t{font-size:clamp(25px,3.3vw,50px);line-height:1.16;letter-spacing:-.025em;font-weight:480}
 .quien .t+.t{margin-top:.6em}
 .quien .pal{white-space:nowrap;letter-spacing:0;font-size:1.02em}
-.nota{justify-self:center;align-self:start;width:236px;padding:26px 22px 30px;background:#ff7a42;color:#17121d;font-size:18px;line-height:1.36;font-weight:550;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none;transform:translate(var(--x,0),var(--y,0)) rotate(var(--r,-5deg));clip-path:polygon(0 0,100% 0,100% calc(100% - 26px),calc(100% - 26px) 100%,0 100%)}
-.nota::after{content:"";position:absolute;right:0;bottom:0;width:26px;height:26px;background:linear-gradient(135deg,#ffb08a 0 50%,transparent 50%)}
-.nota p+p{margin-top:.8em}
 .tec{position:relative;z-index:3;padding-block:clamp(70px,13vh,140px)}
 .tec ul{list-style:none}
 .tec li{display:flex;justify-content:space-between;white-space:pre}
 .tec li button{background:none;border:0;padding:0;margin:0;font-family:Elastica;font-weight:900;font-size:1em;line-height:.98;cursor:pointer;opacity:.5;transition:opacity .2s;text-transform:uppercase;flex:none}
 .tec li button:hover{opacity:.75}.tec li button[aria-pressed=true]{opacity:1}
 .tec output{display:block;margin-top:24px;min-height:7em;max-width:32em;font-size:clamp(19px,1.7vw,25px);line-height:1.36;text-wrap:pretty}
-@media(max-width:760px){.quien{grid-template-columns:minmax(0,1fr)}.nota{justify-self:end}}
 
 .blog{position:relative;z-index:3;padding-bottom:clamp(50px,9vh,110px)}
 .blog a{display:block;padding:20px 0 26px;border-top:3px solid var(--ink);text-decoration:none}
