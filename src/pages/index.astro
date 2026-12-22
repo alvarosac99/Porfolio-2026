@@ -14,8 +14,6 @@ import SeedWordmark from '../components/react/SeedWordmark.jsx';
         }
     </style>
 
-    <!-- Fondo estatico: gradiente de marca. Cero JS/WebGL/vídeo en runtime,
-         pinta en el first-paint y no consume batería ni GPU. -->
     <div class="hub-bg fixed inset-0 -z-10 pointer-events-none" aria-hidden="true"></div>
     <style>
         .hub-bg {
@@ -29,20 +27,26 @@ import SeedWordmark from '../components/react/SeedWordmark.jsx';
     <ZenithHeader />
 
     <main class="w-full">
-        <!-- Hero: wordmark a dos tonos, gateway a las 3 rutas justo debajo -->
         <section class="px-5 md:px-10 py-[70px] md:py-[110px] w-full">
             <div data-reveal class="flex flex-col items-center text-center gap-6 max-w-[720px] mx-auto">
                 <h1 class="w-full">
                     <span class="sr-only">ZenithSeed</span>
                     <SeedWordmark text="ZenithSeed" client:load />
                 </h1>
+                <p class="font-soft text-xl md:text-2xl font-bold text-[var(--color-text)]">Álvaro Sebastián Acosta</p>
+                <p class="font-soft text-base md:text-lg font-semibold text-[var(--color-accent)]">Desarrollador Backend e IA</p>
                 <p class="font-soft text-base md:text-lg text-[var(--color-text-muted)] leading-[1.6] max-w-[480px]">
                     Programación, videojuegos y aprender en público. Este es el punto de partida.
                 </p>
+                <div class="flex flex-col sm:flex-row gap-3 mt-4">
+                    <a href="/porfolio#projects" class="font-soft font-semibold text-sm px-7 py-3.5 bg-[var(--color-accent)] text-[#0D0B0E] hover:opacity-90 transition-opacity">Ver proyectos</a>
+                    <a href="/blog" class="font-soft font-semibold text-sm px-7 py-3.5 border border-[var(--color-stroke)] text-[var(--color-text)] hover:border-[var(--color-text)] transition-colors">Leer el blog</a>
+                    <a href="/porfolio#contact" class="font-soft font-semibold text-sm px-7 py-3.5 border border-[var(--color-stroke)] text-[var(--color-text)] hover:border-[var(--color-text)] transition-colors">Contacto</a>
+                </div>
             </div>
 
             <div data-stagger=":scope > a" class="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-[760px] mx-auto mt-16">
-                <a href="/porfolio" class="group flex flex-col gap-4 p-8 rounded-sm border border-[var(--color-stroke)] hover:border-[var(--color-accent)] transition-colors" style="background-color: color-mix(in srgb, var(--color-surface), transparent 60%);">
+                <a href="/porfolio#projects" class="group flex flex-col gap-4 p-8 rounded-sm border border-[var(--color-stroke)] hover:border-[var(--color-accent)] transition-colors" style="background-color: color-mix(in srgb, var(--color-surface), transparent 60%);">
                     <span class="font-soft text-xs font-medium text-[var(--color-text-muted)]">Profesional</span>
                     <h2 class="font-soft font-semibold text-2xl text-[var(--color-text)] group-hover:text-[var(--color-accent)] transition-colors">Porfolio</h2>
                     <p class="font-soft text-[13px] text-[var(--color-text-muted)] leading-[1.6]">El lado profesional, proyectos, experiencia y stack.</p>
@@ -57,7 +61,26 @@ import SeedWordmark from '../components/react/SeedWordmark.jsx';
             </div>
         </section>
 
-        <!-- Quién soy: prosa, con la nota del origen del nombre flotando al lado como un post-it -->
+        <section class="border-t border-[var(--color-stroke)] px-5 md:px-10 py-[60px] md:py-[80px] w-full">
+            <div class="max-w-[980px] mx-auto">
+                <h2 class="font-soft font-semibold text-sm text-[var(--color-text-title)] mb-8">Proyectos destacados</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <a href="https://datax.castroalonso.com" target="_blank" rel="noopener" class="group flex flex-col gap-3 p-8 rounded-sm border border-[var(--color-stroke)] hover:border-[var(--color-accent)] transition-colors" style="background-color: color-mix(in srgb, var(--color-surface), transparent 60%);">
+                        <span class="font-soft text-xs font-medium text-[var(--color-accent)]">IA en producción</span>
+                        <h3 class="font-soft font-semibold text-xl text-[var(--color-text)] group-hover:text-[var(--color-accent)] transition-colors">DATA-X</h3>
+                        <p class="font-soft text-[14px] text-[var(--color-text-muted)] leading-[1.6]">Motor de cumplimiento normativo con RAG propio: chunking semántico, embeddings y retrieval sin frameworks. 198 criterios UNE, 1 año en producción en AWS.</p>
+                        <span class="font-soft text-xs font-medium text-[var(--color-accent)] mt-2">Ver proyecto →</span>
+                    </a>
+                    <a href="/projects/games" class="group flex flex-col gap-3 p-8 rounded-sm border border-[var(--color-stroke)] hover:border-[var(--color-accent)] transition-colors" style="background-color: color-mix(in srgb, var(--color-surface), transparent 60%);">
+                        <span class="font-soft text-xs font-medium text-[var(--color-accent)]">Proyecto fin de curso</span>
+                        <h3 class="font-soft font-semibold text-xl text-[var(--color-text)] group-hover:text-[var(--color-accent)] transition-colors">GameS</h3>
+                        <p class="font-soft text-[14px] text-[var(--color-text-muted)] leading-[1.6]">Plataforma web para descubrir, organizar y gestionar videojuegos, con búsqueda avanzada, historial de precios y recomendaciones personalizadas.</p>
+                        <span class="font-soft text-xs font-medium text-[var(--color-accent)] mt-2">Ver proyecto →</span>
+                    </a>
+                </div>
+            </div>
+        </section>
+
         <section class="border-t border-[var(--color-stroke)] px-5 md:px-10 py-[70px] md:py-[110px] w-full">
             <div class="grid grid-cols-1 lg:grid-cols-[1fr_240px] gap-10 lg:gap-16 max-w-[980px] mx-auto items-start">
                 <div>
@@ -80,7 +103,6 @@ import SeedWordmark from '../components/react/SeedWordmark.jsx';
             </div>
         </section>
 
-        <!-- Visión de futuro: cierre editorial centrado -->
         <section class="border-t border-[var(--color-stroke)] px-5 md:px-10 py-[70px] md:py-[110px] w-full">
             <p data-scramble class="font-soft font-medium text-[20px] md:text-[28px] leading-[1.5] tracking-tight text-[var(--color-text)] max-w-[720px] mx-auto text-center">
                 Este sitio recogerá lo que vaya descubriendo por el camino. Si monto mi propio modelo de IA, si creo un modelo 3D, si encuentro algo que merezca la pena contar, quedará aquí. Un diario técnico que baja a tierra conceptos que desde fuera parecen complejos, para que quien lo lea pueda aplicarlos.
