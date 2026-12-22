@@ -21,7 +21,11 @@ const { title, showCursor = false, background = 'particles' } = Astro.props;
 <html lang="es" class="scroll-smooth overscroll-none">
 	<head>
 		<meta charset="UTF-8" />
-		<meta name="description" content="Porfolio de Álvaro Sebastián Acosta" />
+		<meta name="description" content="Álvaro Sebastián Acosta, desarrollador Backend e IA en Gijón. DATA-X, RAG y LLMs en producción, proyectos y blog." />
+		<meta property="og:title" content="Álvaro Sebastián Acosta — Desarrollador Backend e IA" />
+		<meta property="og:description" content="DATA-X, RAG y LLMs en producción, proyectos y blog." />
+		<meta property="og:type" content="website" />
+		<meta property="og:url" content="https://zenithseed.dev" />
 		<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 		<link rel="icon" type="image/x-icon" href="/favicon.ico" />
 		<link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -29,7 +33,6 @@ const { title, showCursor = false, background = 'particles' } = Astro.props;
 		<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wdth,wght@8..144,25..151,100..1000&display=swap" />
 		<meta name="generator" content={Astro.generator} />
 		<title>{title}</title>
-		<!-- Anti-flash: aplicar tema guardado antes de que el navegador pinte -->
 		<script is:inline>
 			(function () {
 				const theme = localStorage.getItem('theme') || 'favorite-dark';
