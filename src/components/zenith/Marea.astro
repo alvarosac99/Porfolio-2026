@@ -1,0 +1,11 @@
+---
+// Titular cuyas letras se ensanchan con una ola. Cada elemento de `lineas` ocupa todo el ancho.
+interface Props {
+    lineas: string[];
+    etiqueta: string;
+    como?: any;
+}
+const { lineas, etiqueta, como: Como = 'h2' } = Astro.props;
+---
+
+<Como class="marea" aria-label={Como === 'span' ? undefined : etiqueta}>{Como === 'span' && <span class="vh">{etiqueta}</span>}{lineas.map(l => <span data-m={l} aria-hidden="true">{l}</span>)}</Como>

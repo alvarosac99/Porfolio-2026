@@ -1,0 +1,7 @@
+---
+// Frase del artículo repetida en grande. Es decorativa: los lectores de pantalla ya la leen en el texto.
+const { ancho = 90 } = Astro.props;
+const texto = (await Astro.slots.render('default')).trim();
+---
+
+<div class="grito" aria-hidden="true"><div class="fit" data-w={ancho} set:html={texto} /></div>

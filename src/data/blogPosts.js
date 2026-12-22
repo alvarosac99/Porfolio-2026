@@ -8,6 +8,15 @@ export const posts = [
         excerpt: 'Un juego que no me tocaba por generación y que, tantas partidas después, me sigue enseñando cosas sobre el sufrimiento y sobre mí.',
         cover: '/assets/blog/majoras-mask-me-formo/cover.svg',
         readingMin: 13,
+        titular: ['LO QUE MAJORA', 'ME SIGUE', 'ENSEÑANDO'],
+        lee: 'MAJORA',
+        tarjeta: {
+            antes: 'Lo que',
+            palabra: ['MAJORA’S', 'MASK'],
+            ancho: 96,
+            despues: 'me sigue enseñando. Un juego que no me tocaba por generación y que, tantas partidas después, me sigue enseñando cosas sobre el sufrimiento y sobre mí.',
+            portada: 'me sigue enseñando, aunque no me tocaba por generación',
+        },
     },
     {
         slug: 'automatizar-linkedin-con-ia',
@@ -18,5 +27,14 @@ export const posts = [
         excerpt: 'Un agente que me lee los correos y me arma un informe, prepara los borradores y los publica solo cuando doy el ok, y que aprende cómo escribo.',
         cover: '/assets/blog/automatizar-linkedin-con-ia/cover.svg',
         readingMin: 10,
+        titular: ['AUTOMATICÉ', 'MI LINKEDIN', 'CON IA'],
+        lee: 'LINKEDIN',
+        tarjeta: {
+            antes: 'Automaticé mi',
+            palabra: ['LINKEDIN', 'CON IA'],
+            ancho: 84,
+            despues: 'Un agente que me lee los correos, prepara los borradores y los publica solo cuando doy el ok, y que aprende cómo escribo.',
+            portada: 'que prepara los borradores y solo publica si le doy el visto bueno',
+        },
     },
 ];

@@ -1,0 +1,51 @@
+.hero{height:100svh;min-height:560px;display:flex;flex-direction:column;justify-content:space-between;padding-top:86px;padding-bottom:22px}
+.esq{position:relative}
+.esq [data-l]{display:block;position:relative;white-space:pre}
+.esq [data-l] span{position:absolute;left:0;top:0;transform-origin:0 50%;will-change:transform}
+.pie{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:14px 40px}
+.pie p{max-width:29em;font-size:clamp(17px,1.5vw,21px);line-height:1.36;text-wrap:pretty}
+.mat{border:0;padding:0;margin:0;display:flex;gap:20px;position:relative;z-index:6}
+.mat label{position:relative;cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:600}
+.mat input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.mat span{padding-bottom:3px;border-bottom:3px solid transparent}
+.mat input:checked+span{border-color:currentColor}
+.mat input:focus-visible+span{outline:3px solid currentColor;outline-offset:5px}
+
+.track{position:relative;height:calc(100svh + 4*var(--paso))}:root{--paso:125svh}
+.stage{position:sticky;top:0;height:100svh;overflow:clip}
+.stage>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.panel{position:absolute;left:0;top:0;width:min(500px,35vw);z-index:3;visibility:hidden}
+.panel p,.panel h2{contain:layout style}
+.panel p.s{font-size:clamp(17px,1.4vw,21px);line-height:1.32;margin:9px 0;text-wrap:pretty}
+.panel a{display:inline-flex;align-items:center;min-height:44px;font-weight:700;margin-top:4px}
+.parada{position:absolute;left:0;width:1px;height:100svh;pointer-events:none}
+.movil{--paso:110svh}
+.movil .panel{width:calc(100vw - 36px);overflow:visible}
+.movil .panel>*{will-change:transform}
+.movil .stage>svg{display:none}
+.calma .track{height:auto}.calma .stage{position:static;height:auto;padding:90px clamp(18px,3.4vw,56px) 20px}.calma .stage>svg{display:none}
+.calma .panel{position:static;visibility:visible;width:min(100%,520px);margin-bottom:80px}.calma .parada{display:none}
+
+.quien{position:relative;z-index:3;padding-block:clamp(100px,18vh,190px) 0;display:grid;grid-template-columns:minmax(0,8fr) minmax(0,3fr);gap:48px clamp(32px,6vw,110px)}
+.quien .t{font-size:clamp(25px,3.3vw,50px);line-height:1.16;letter-spacing:-.025em;font-weight:480}
+.quien .t+.t{margin-top:.6em}
+.quien .pal{white-space:nowrap;letter-spacing:0;font-size:1.02em}
+.nota{justify-self:center;align-self:start;width:236px;padding:26px 22px 30px;background:#ff7a42;color:#17121d;font-size:18px;line-height:1.36;font-weight:550;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none;transform:translate(var(--x,0),var(--y,0)) rotate(var(--r,-5deg));clip-path:polygon(0 0,100% 0,100% calc(100% - 26px),calc(100% - 26px) 100%,0 100%)}
+.nota::after{content:"";position:absolute;right:0;bottom:0;width:26px;height:26px;background:linear-gradient(135deg,#ffb08a 0 50%,transparent 50%)}
+.nota p+p{margin-top:.8em}
+.tec{position:relative;z-index:3;padding-block:clamp(70px,13vh,140px)}
+.tec ul{list-style:none}
+.tec li{display:flex;justify-content:space-between;white-space:pre}
+.tec li button{background:none;border:0;padding:0;margin:0;font-family:Elastica;font-weight:900;font-size:1em;line-height:.98;cursor:pointer;opacity:.5;transition:opacity .2s;text-transform:uppercase;flex:none}
+.tec li button:hover{opacity:.75}.tec li button[aria-pressed=true]{opacity:1}
+.tec output{display:block;margin-top:24px;min-height:7em;max-width:32em;font-size:clamp(19px,1.7vw,25px);line-height:1.36;text-wrap:pretty}
+@media(max-width:760px){.quien{grid-template-columns:minmax(0,1fr)}.nota{justify-self:end}}
+
+.blog{position:relative;z-index:3;padding-bottom:clamp(50px,9vh,110px)}
+.blog a{display:block;padding:20px 0 26px;border-top:3px solid var(--ink);text-decoration:none}
+.blog h3{font-size:inherit}
+.blog .s{display:block;font-family:Texto;font-weight:550;font-size:clamp(19px,1.9vw,28px);line-height:1.25}
+.blog .fit{margin:.1em 0 .14em}
+.fin{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:26px;gap:26px}
+.fin>div{position:relative;z-index:6;display:flex;flex-wrap:wrap;gap:0 30px;font-weight:650;font-size:clamp(17px,1.5vw,21px)}
+.fin>div a{min-height:44px;display:inline-flex;align-items:center}

@@ -18,6 +18,14 @@ Turns a raw brain-dump (text, voice-note-style rambling, bullet points) plus opt
 - Categories are exactly two: `'tech'` and `'juegos'`. Don't invent a third without asking.
 - Images: save uploaded/attached images to `public/assets/blog/<slug>/`, reference with root-relative paths (`/assets/blog/<slug>/foo.jpg`). If the user didn't attach a cover image, ask whether they want one or want a placeholder (`https://picsum.photos/seed/<descriptive-seed>/1600/700` is the project's existing fallback pattern — see git history for prior usage) — never silently ship a placeholder without saying so.
 
+## Diseño actual (manda sobre cualquier indicación de maquetación de este documento)
+
+- Cada artículo usa `src/layouts/Articulo.astro`: `<Articulo slug="mi-slug">` y dentro solo `<p>`, `<h2>`, `<figure>` y `<div class="fig-flow">`, sin clases de Tailwind. La cabecera, la fecha y "Sigue leyendo" salen solos de `blogPosts.js`. No uses `BlogLayout`, `BlogHeader`, `BlogSearch`, `BlogRelated` ni las clases `reveal`.
+- Las plantillas de imagen (`fig-full`, `fig-left`, `fig-right`, `fig-lg`, `fig-sm`, `fig-xs`, `fig-xxs`, `fig-inline`, `fig-cutout`) siguen valiendo. Sus estilos están en `src/styles/zenith/paginas.css`.
+- `<Grito ancho={90}>FRASE EN MAYÚSCULAS</Grito>` repite en grande una frase que ya esté en el texto. Una a tres por artículo, fuera de `fig-flow`.
+- En `blogPosts.js` hay tres campos opcionales: `titular` (líneas del título en mayúsculas), `lee` (palabra corta que se estira en el menú al leer) y `tarjeta` (`antes`, `palabra`, `ancho`, `despues`, `portada`). Si faltan, se sacan del título y del resumen.
+- El color sale de la categoría: naranja para `juegos`, azul para `tech`.
+
 ## The pipeline
 
 ### 0. Intake — how a post starts (the `/post` flow)

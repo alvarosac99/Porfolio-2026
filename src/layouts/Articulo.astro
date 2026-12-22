@@ -1,0 +1,40 @@
+---
+import Zenith from './Zenith.astro';
+import Marea from '../components/zenith/Marea.astro';
+import '../styles/zenith/paginas.css';
+import { posts } from '../data/blogPosts.js';
+import { vestir, MARCA } from '../lib/posts.js';
+
+interface Props {
+    slug: string;
+}
+
+const { slug } = Astro.props;
+const i = posts.findIndex(p => p.slug === slug);
+if (i < 0) throw new Error(`Falta "${slug}" en src/data/blogPosts.js`);
+const post = vestir(posts[i]);
+const sigue = posts.length > 1 ? vestir(posts[(i + 1) % posts.length]) : null;
+---
+
+<Zenith title={`${post.title} | Zenith Blog`} description={post.excerpt} tipo="article">
+    <main class="vista" data-lee={post.lee}>
+        <header class:list={['cab', post.color, 'wrap']}>
+            <Marea como="h1" lineas={post.titular} etiqueta={post.title} />
+            <p class="dato"><time datetime={post.date}>{post.fechaLarga}</time>{post.readingMin && <span>{post.readingMin} minutos</span>}<a href="/blog">Volver al blog</a></p>
+        </header>
+        <article class="lectura wrap" style={`--marca:${MARCA[post.color]}`}>
+            <slot />
+        </article>
+        {sigue && (
+            <a class:list={['sigue', sigue.color, 'wrap']} href={`/blog/${sigue.slug}`}>
+                <span class="s">Sigue leyendo</span>
+                <Marea como="span" lineas={[sigue.tarjeta.palabra.join(' ')]} etiqueta={sigue.title} />
+            </a>
+        )}
+    </main>
+    <dialog class="visor" id="visor" aria-label="Imagen ampliada"><img alt="" /></dialog>
+</Zenith>
+
+<script>
+    import '../scripts/zenith/paginas.js';
+</script>

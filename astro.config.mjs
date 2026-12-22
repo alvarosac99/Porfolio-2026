@@ -6,6 +6,9 @@ import react from '@astrojs/react';
 
 // https://astro.build/config
 export default defineConfig({
+  site: 'https://zenithseed.dev',
+  // El porfolio y la portada son ahora la misma página
+  redirects: { '/porfolio': '/' },
   adapter: vercel(),
 
   vite: {
