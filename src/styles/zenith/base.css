@@ -13,7 +13,7 @@ button{font:inherit;color:inherit}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 #tinta{position:fixed;inset:0;z-index:-1;visibility:hidden}
 #gl{position:fixed;left:0;top:0;z-index:4;pointer-events:none;will-change:transform}
-#mano{position:fixed;left:0;top:0;width:100px;height:100px;border-radius:50%;z-index:5;touch-action:pan-y;cursor:grab;visibility:hidden;-webkit-user-select:none;user-select:none}
+#mano{position:fixed;left:0;top:0;width:100px;height:100px;transform-origin:0 0;border-radius:50%;z-index:5;touch-action:pan-y;cursor:grab;visibility:hidden;-webkit-user-select:none;user-select:none}
 #mano:active{cursor:grabbing}
 .nav{position:fixed;inset:0 0 auto;z-index:7;display:flex;justify-content:space-between;align-items:center;height:62px;font-weight:600;font-size:16px;transition:opacity .15s}
 .nav a{text-decoration:none;display:inline-flex;align-items:center;min-height:44px}

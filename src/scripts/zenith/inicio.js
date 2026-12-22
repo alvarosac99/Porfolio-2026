@@ -59,7 +59,7 @@ function colocar() {
   const l2 = nombre.lineas[1], hs = movil ? Math.min(W * .33, H * .155) : Math.min(l2.h * 1.02, W * .15);
   const pieY = top(document.querySelector(".pie")), base = nombre.y + nombre.alto; const hm = Math.min(hs, (pieY - base) / 1.75);
   mundo.suelo = Math.max(6, pieY - (movil ? (base + pieY) / 2 : nombre.y + l2.y + l2.h * .52) - (movil ? hm : hs) * .92); const sLogo = movil ? W * .44 / 1.31 : os * .98, cs = movil ? hs * 1.05 : Math.min(cierre.lineas[1].h * .98, W * .15);
-  K = [{ y: 0, k: 0, bg: CLARO, x: movil ? W * .5 : pad + col * .6, Y: movil ? (base + pieY) / 2 : nombre.y + l2.y + l2.h * .52, s: movil ? hm : hs },
+  K = [{ y: 0, k: 0, bg: CLARO, x: movil ? W * .5 : W - pad - hs, Y: movil ? (base + pieY) / 2 : nombre.y + l2.y + l2.h * .52, s: movil ? hm : hs },
     ...[[1, AZUL, sLogo], [2, NAR, os], [3, PLATA, os], [4, NOCHE, os]].map(([k, bg, s], i) => { const q = { y: T0 + paso * i, k, bg, x: ox, Y: oy, s }, P = paneles[i]; if (movil) { const libreY = H - P.h - 88, alto = k === 1 ? W * .4 : s * 2.3; if (alto > libreY && k > 1) q.s = Math.max(46, libreY / 2.3); q.Y = 62 + Math.max(libreY * .5, Math.min(oy - 62, libreY * .55)); P.pie = Math.min(H - P.h - 16, q.Y + (k === 1 ? W * .2 : q.s * 1.15) + Math.max(8, (H - q.Y - (k === 1 ? W * .2 : q.s * 1.15) - P.h) * .42)); } return q; }),
     { y: qs - H * .55, k: -1, bg: CLARO, x: ox, Y: oy, s: os },
     { y: co - H * .8, k: -1, bg: CLARO, x: W * .5, Y: H * .5, s: cs },
@@ -93,7 +93,7 @@ function cuadro(t, entero) {
   /* Objeto */
   const seg = u < .5 ? A : B, k = seg.k; yAnt = y;
   mundo.libre = k === 0; const visible = k >= 0 && !hueco;
-  if (!visible) { pon(cv, "visibility", "hidden"); pon(mano, "visibility", "hidden"); if (i >= K.length - 3) cierre.mover(-9e3, 0, 1, 1); return tecViva; }
+  if (!visible) { pon(cv, "visibility", "hidden"); pon(mano, "visibility", "hidden"); if (i >= K.length - 3) cierre.mover(-9e3, 0, 1, 1, calma); return tecViva || cierre.vivo; }
   let esc1, x, Y, spin = 0; const cierra = i === K.length - 2 && u >= .5;
   if (cierra) { esc1 = cl(rebote(cl((u - .52) / .34)), 0, 1.15); x = B.x; Y = B.Y + B.y - y; spin = (1 - ss(.5, .95, u)) * -2.6; }     // brota en su sitio, sin cruzar ningún texto
   else if (movil) {                                  // rueda con el dedo: sale por arriba y el siguiente llega desde abajo
@@ -104,13 +104,14 @@ function cuadro(t, entero) {
   }
   let s = seg.s * esc1; const flota = calma ? 0 : Math.sin(t * .9) * s * .03; if (mundo.libre) { x += obj.ox; Y += obj.oy; } x += sx * s * .22; Y += sy * s * .16 + flota;
   if (mundo.libre) {
-    const C = i === 0 ? nombre : cierre, S = s; s *= aprieta; if (i === 0) s *= ss(0, .4, t - nace);
+    const C = i === 0 ? nombre : cierre, S = s; s *= aprieta; if (i === 0) { const brota = calma ? 1 : ss(0, 1.1, t - nace); s *= brota; if (!movil) x += S * (1 - brota); }   // nace pegada al borde y empuja las letras poco a poco
     /* Suelo y techo: el párrafo, los enlaces y el menú son paredes */
     const op0 = i === 0 ? 1 - ss(.3, .5, u) : 1, suelo0 = (i === 0 ? topePie : topeLinks) - y - 6; for (let q = 0; q < 2; q++) { s = Math.min(s, C.cabe(Y + y - C.y - s * .04, s)); Y = mix(Y, Math.min(Y, suelo0 - s * .92), op0); if (i !== 0 || u < .04) Y = Math.max(Y, 62 + s * 1.02); }
     const cerca = C.cabe(Y + y - C.y, S) < S * .995, m = s * .93; x = cl(x, (cerca ? C.x : 6) + m, W - (cerca ? C.x : 6) - m);
-    x = cl(x + desvio, m, W - m); const q = C.mover(x - C.x, Y + y - C.y - s * .04, s * .91, s * 1);
-    if (q.i > 1 && q.d > 1) aprieta = Math.max(.55, aprieta - .05); else aprieta = Math.min(1, aprieta + .012);
-    desvio = q.i > .5 || q.d > .5 ? cl(desvio + (q.i - q.d) * .4, -S * 1.5, S * 1.5) : desvio * .92;
+    x = cl(x + desvio, m, W - m); const q = C.mover(x - C.x, Y + y - C.y - s * .04, s * .91, s * 1, calma);
+    /* Correcciones continuas: con umbrales, la semilla y las letras se perseguían y temblaban */
+    aprieta = cl(aprieta + (1 - aprieta) * .02 - cl(Math.min(q.i, q.d) / (S * .2)) * .03, .55, 1);
+    desvio = cl(desvio * .97 + cl(q.i - q.d, -S * .2, S * .2) * .12, -S * 1.5, S * 1.5);
   }
   if (s < 5 || Y < -s * 1.6 || Y > H + s * 1.6) { pon(cv, "visibility", "hidden"); pon(mano, "visibility", "hidden"); return true; }
   const E = EXT[k], lado = 2 * E * s; situar(x, Y, lado, s);
@@ -152,6 +153,6 @@ arrancar({
   colocar, cuadro,
   lista() {
     const d = location.hash && $(location.hash.slice(1)); if (d) { raiz.style.scrollBehavior = "auto"; scrollTo(0, d.getBoundingClientRect().top + scrollY); raiz.style.scrollBehavior = ""; }   // las medidas cambian al cargar las letras
-    if (scrollY < H * .2 && !calma) { obj.oy = 70 + K[0].s - K[0].Y; obj.wx = .12; nace = performance.now() / 1000; }   // la semilla cae atravesando el nombre
+    if (scrollY < H * .2 && !calma) { obj.wx = .12; nace = performance.now() / 1000; }
   }
 }, { logo: true });
