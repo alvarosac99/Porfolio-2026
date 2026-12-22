@@ -58,6 +58,12 @@ me enseña una lección" ("la enseñanza que me llevo", "enseña las reacciones"
 Añadir arriba del todo (más reciente primero). No borrar reglas viejas salvo
 que Sebas las contradiga; si las contradice, reemplazar y anotar el cambio. -->
 
+- [2026-12-22] Método preferido para posts de juegos, películas y libros: Sebas
+  habla y se le entrevista. El post sale de sus respuestas, con sus palabras.
+  Giros suyos a preservar (Terraria): "un poco juego síndrome de Diógenes"
+  (dejando claro que habla de acumular cosas), "se explica poco a sí mismo",
+  "walking simulator de un mundo 2D pixelado", "pim, pim, pim, las juntas. ¡Fua!",
+  "espada de coleccionista".
 - [2026-07-23] EL FALLO MÁS GRAVE Y REPETIDO de la sesión: las estructuras
   retóricas equilibradas/simétricas. Sebas las caza como IA al instante, aunque
   el contenido y las palabras sean suyos. Son el esqueleto, no las palabras: por

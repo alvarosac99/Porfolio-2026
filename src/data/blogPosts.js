@@ -1,5 +1,25 @@
 export const posts = [
     {
+        slug: 'terraria-espada-zenith',
+        category: 'juegos',
+        title: 'La espada de Terraria que da nombre a este blog',
+        date: '2026-12-22',
+        dateLabel: '22 dic 2026',
+        excerpt: 'De pequeño no lo entendí. De mayor llené una base kilométrica de cofres y acabé forjando la Zenith.',
+        cover: '/assets/blog/terraria-espada-zenith/base-cofres.png',
+        readingMin: 4,
+        color: 'pla',
+        titular: ['ZENITH,', 'LA ESPADA', 'DE TERRARIA'],
+        lee: 'TERRARIA',
+        tarjeta: {
+            antes: 'La espada de',
+            palabra: ['TERRARIA'],
+            ancho: 92,
+            despues: 'que da nombre a este blog. De pequeño no lo entendí. De mayor llené una base kilométrica de cofres y acabé forjando la Zenith.',
+            portada: 'que da nombre a este blog',
+        },
+    },
+    {
         slug: 'majoras-mask-me-formo',
         category: 'juegos',
         title: 'Lo que Majora’s Mask me sigue enseñando',
