@@ -8,7 +8,7 @@ import react from '@astrojs/react';
 export default defineConfig({
   site: 'https://zenithseed.dev',
   // El porfolio y la portada son ahora la misma página
-  redirects: { '/porfolio': '/' },
+  redirects: { '/porfolio': '/', '/projects/minecraft': '/projects/servidor' },
   adapter: vercel({ webAnalytics: { enabled: true } }),
 
   vite: {

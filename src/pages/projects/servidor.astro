@@ -1,0 +1,22 @@
+---
+import Zenith from '../../layouts/Zenith.astro';
+import Marea from '../../components/zenith/Marea.astro';
+import '../../styles/zenith/paginas.css';
+---
+
+<Zenith title="Documentación de mi servidor | Zenithseed" description="Qué ha llevado mi VPS: webs, servidores de juego, Discord y el agente de OpenClaw que me prepara LinkedIn. Y cómo se encendía cada cosa al pedirla.">
+<main class="vista">
+<header class="cab pla wrap" data-objeto="3"><Marea como="h1" lineas={['SERVIDOR']} etiqueta="Servidor" /><div class="bajo"><div><p class="intro">Un VPS con Linux que configuré desde cero. Por él han pasado mis webs, servidores de juego, un servidor de Discord y el agente que me prepara LinkedIn.</p><p class="dato"><a href="/blog/automatizar-linkedin-con-ia">Cómo automaticé LinkedIn</a><a href="/projects/games">Ver la de GameS</a></p></div><div class="hueco"></div></div></header>
+<div class="doc pla wrap" style="background:#f3f2f5"><nav class="ind" aria-label="Secciones"><a href="#s-que" data-ir="s-que">QUÉ LLEVA</a><a href="#s-demanda" data-ir="s-demanda">A DEMANDA</a><a href="#s-linkedin" data-ir="s-linkedin">LINKEDIN</a><a href="#s-piezas" data-ir="s-piezas">PIEZAS</a></nav>
+<div class="cont">
+<section id="s-que"><h2>QUÉ LLEVA</h2><ul class="l"><li><b>Webs</b><span>Mis proyectos, como GameS.</span></li><li><b>Servidores de juego</b><span>Encendidos solo cuando hacían falta.</span></li><li><b>Discord</b><span>El VPS también gestionaba un servidor de Discord.</span></li><li><b>OpenClaw</b><span>El agente que lee mis correos de LinkedIn y me prepara los borradores.</span></li><li><b>Correo</b><span>Stalwart, alojado por mí. De ahí saca el agente las ofertas.</span></li></ul></section>
+<section id="s-demanda"><h2>A DEMANDA</h2><p>Un VPS tiene la memoria que tiene. Con todo encendido a la vez, los servicios que nadie usa le quitan sitio a los que sí. Por eso cada cosa se encendía cuando hacía falta y el resto se quedaba durmiendo.</p><p>En GameS lo hace Sablier: duerme los contenedores cuando no hay visitas y los despierta cuando entra alguien.</p></section>
+<section id="s-linkedin"><h2>LINKEDIN</h2><p>OpenClaw tiene su propio programador de tareas. Cada una es un horario y una instrucción, y a su hora arranca el agente entero.</p><ul class="l" style="margin-top:18px"><li><b>Lunes, 8:00</b><span>Lee por IMAP los correos de LinkedIn y monta un informe en PDF.</span></li><li><b>Lunes</b><span>Prepara tres borradores con sus imágenes y me los pasa por Discord.</span></li><li><b>Cuando los leo</b><span>Digo «texto ok» o pido cambios. Hasta entonces nada entra en la cola.</span></li><li><b>Martes a jueves, 9:13</b><span>Un script de Python publica el del día con la API oficial. Si la cola está vacía, ese día no sale nada.</span></li></ul><h3>El horario del informe</h3><div class="cod"><pre>0 8 * * 1   <i># todos los lunes a las 8:00</i></pre></div><p>Lo cuento entero, con capturas, en <a href="/blog/automatizar-linkedin-con-ia">el artículo del blog</a>.</p></section>
+<section id="s-piezas"><h2>PIEZAS</h2><ul class="l"><li><b>Docker</b><span>Mantiene cada servicio aislado del resto.</span></li><li><b>Nginx</b><span>Recibe las visitas y las reparte entre las webs.</span></li><li><b>Cloudflare</b><span>Pone el HTTPS por delante.</span></li><li><b>Sablier</b><span>Duerme y despierta los contenedores.</span></li><li><b>OpenRouter</b><span>Da al agente el modelo que convenga para cada trabajo.</span></li></ul></section>
+</div></div>
+</main>
+</Zenith>
+
+<script>
+    import '../../scripts/zenith/paginas.js';
+</script>
