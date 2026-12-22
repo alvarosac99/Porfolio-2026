@@ -2,116 +2,97 @@
 ---
 
 <section id="projects" class="py-8 md:py-[60px] px-5 md:px-10 lg:px-20 xl:px-[max(120px,calc((100vw-1400px)/2))] w-full border-t border-[var(--color-stroke)]">
-    <!-- Header -->
     <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3 mb-8">
         <div class="flex items-center gap-3">
             <span class="font-mono font-bold text-[32px] text-[var(--color-accent)]">&gt;</span>
-            <h2 class="font-mono font-bold text-[28px] text-[var(--color-text)]">proyectos</h2>
+            <h2 class="font-mono font-bold text-[28px] text-[var(--color-text)]">Proyectos</h2>
         </div>
         <p class="font-mono text-xs text-[var(--color-accent)]">
-            $ ls ~/proyectos/
+            Lo que he construido
         </p>
     </div>
 
     <div data-stagger=":scope > a, :scope > div" class="flex flex-col gap-6">
-        <!-- Row 1: Full Width Project - Games -->
+        <a href="https://datax.castroalonso.com" target="_blank" rel="noopener" class="cursor-target block w-full border border-[var(--color-accent)] group hover:border-[var(--color-accent)] transition-colors backdrop-blur-sm" style="background-color: color-mix(in srgb, var(--color-surface), transparent 70%);">
+            <div class="p-6 sm:px-8 md:px-10 md:py-8 flex flex-col gap-3">
+                <span class="font-mono text-[28px] font-bold text-[var(--color-accent)]">01</span>
+                <h3 class="font-mono font-bold text-base text-[var(--color-text)] group-hover:text-[var(--color-accent)] transition-colors">DATA-X — Cumplimiento normativo</h3>
+                <p data-scramble class="font-body text-[13px] text-[var(--color-text-muted)] leading-[1.5] w-full">Motor de cumplimiento normativo (BOE/UNE) con RAG propio: chunking semántico, embeddings y retrieval implementados sin frameworks. Cliente LLM multi-modelo vía OpenRouter (Claude, Gemini, Llama, DeepSeek) con observabilidad OpenTelemetry. Monorepo: IA en Python/FastAPI, backend Java/Quarkus (auth MFA, JWT, billing, conector dataspace Gaia-X/IDS), AWS Lambda y frontend React/TS. Programador principal, despliegue completo en AWS.</p>
+                <p class="font-body text-[13px] text-[var(--color-text)] leading-[1.5] w-full">198 criterios UNE · 1 año en producción · Demo en Gijón Impulsa (22 de mayo de 2026) y jornada en el HUCA (30 de junio de 2026).</p>
+                <div class="flex gap-2 mt-2 flex-wrap">
+                    <span class="text-[11px] font-mono text-[#F59E0B]">[Python]</span>
+                    <span class="text-[11px] font-mono text-[#009688]">[FastAPI]</span>
+                    <span class="text-[11px] font-mono text-[var(--color-accent)]">[RAG]</span>
+                    <span class="text-[11px] font-mono text-[var(--color-accent)]">[OpenRouter]</span>
+                    <span class="text-[11px] font-mono text-[#4695EB]">[Quarkus]</span>
+                    <span class="text-[11px] font-mono text-[#FF9900]">[AWS]</span>
+                    <span class="text-[11px] font-mono text-[var(--color-text-muted)]">[Gaia-X/IDS]</span>
+                </div>
+            </div>
+        </a>
+
         <a href="/projects/games" class="cursor-target block w-full border border-[var(--color-stroke)] group hover:border-[var(--color-accent)] transition-colors backdrop-blur-sm" style="background-color: color-mix(in srgb, var(--color-surface), transparent 70%);">
             <div class="h-[200px] w-full bg-[#050505] relative overflow-hidden flex items-center justify-center border-b border-[var(--color-stroke)] group-hover:border-[var(--color-accent)]/50 transition-colors">
-                <!-- Imagen de fondo (humo/fuego) -->
                 <img src="/assets/games/img-2.webp" alt="Fondo GameS" loading="lazy" data-parallax="0.08" class="absolute inset-0 w-full h-full scale-110 object-cover opacity-60 group-hover:opacity-90 transition-opacity duration-700 mix-blend-screen" />
-                
-                <!-- Composición de Logos -->
                 <div class="relative z-10 w-full h-full flex items-center justify-center transform group-hover:scale-110 transition-transform duration-700 ease-out">
-                    <!-- S en el centro detrás o encima del texto GAMES -->
                     <img src="/assets/games/img-1.webp" alt="Logo S" class="absolute h-[140px] w-[140px] opacity-20 group-hover:opacity-40 transition-opacity duration-500 blur-[2px] group-hover:blur-0" />
-                    <!-- Texto GAMES principal -->
                     <img src="/assets/games/img-3.webp" alt="GAMES Logo" class="relative z-20 h-16 md:h-20 object-contain drop-shadow-[0_5px_15px_rgba(255,60,0,0.4)]" />
                 </div>
             </div>
             <div class="p-6 sm:px-8 md:px-10 md:py-8 flex flex-col gap-3">
-                <span class="font-mono text-[28px] font-bold text-[var(--color-accent)]">01</span>
-                <h3 class="font-mono font-bold text-base text-[var(--color-text)] group-hover:text-[var(--color-accent)] transition-colors">games/ - proyecto fin de curso</h3>
-                <p data-scramble class="font-body text-[13px] text-[var(--color-text-muted)] leading-[1.5] w-full">plataforma web integral para descubrir, organizar y gestionar videojuegos, con búsqueda avanzada, historial de precios y recomendaciones personalizadas.</p>
+                <span class="font-mono text-[28px] font-bold text-[var(--color-accent)]">02</span>
+                <h3 class="font-mono font-bold text-base text-[var(--color-text)] group-hover:text-[var(--color-accent)] transition-colors">GameS — Proyecto fin de curso</h3>
+                <p data-scramble class="font-body text-[13px] text-[var(--color-text-muted)] leading-[1.5] w-full">Plataforma web integral para descubrir, organizar y gestionar videojuegos, con búsqueda avanzada, historial de precios y recomendaciones personalizadas.</p>
                 <div class="flex gap-2 mt-2">
-                    <span class="text-[11px] font-mono text-[#61DAFB]">[react]</span>
-                    <span class="text-[11px] font-mono text-[#10B981]">[django]</span>
-                    <span class="text-[11px] font-mono text-[#F59E0B]">[python]</span>
-                    <span class="text-[11px] font-mono text-[#4479A1]">[mysql]</span>
-                    <span class="text-[11px] font-mono text-[#DC382D]">[redis]</span>
-                    <span class="text-[11px] font-mono text-[#2496ED]">[docker]</span>
+                    <span class="text-[11px] font-mono text-[#61DAFB]">[React]</span>
+                    <span class="text-[11px] font-mono text-[#10B981]">[Django]</span>
+                    <span class="text-[11px] font-mono text-[#F59E0B]">[Python]</span>
+                    <span class="text-[11px] font-mono text-[#4479A1]">[MySQL]</span>
+                    <span class="text-[11px] font-mono text-[#DC382D]">[Redis]</span>
+                    <span class="text-[11px] font-mono text-[#2496ED]">[Docker]</span>
                 </div>
             </div>
         </a>
 
-        <!-- Row 2: Split Grid -->
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-            <!-- Left Project - Servidor VPS -->
             <div class="border border-[var(--color-stroke)] group hover:border-[var(--color-accent)] transition-colors flex flex-col backdrop-blur-sm" style="background-color: color-mix(in srgb, var(--color-surface), transparent 70%);">
                 <div class="h-[200px] w-full bg-[#050505] relative overflow-hidden flex-shrink-0 flex items-center justify-center border-b border-[var(--color-stroke)] group-hover:border-[var(--color-accent)]/50 transition-colors group">
-                    <!-- Fondo fibra de carbono (se aleja en hover) -->
                     <img src="/assets/zenith/zenith_carbon_bg.png" alt="Carbon Background" loading="lazy" class="absolute inset-0 w-full h-full object-cover opacity-80 scale-110 group-hover:scale-100 transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)]" />
-                    <!-- Texto (se acerca en hover) -->
                     <img src="/assets/zenith/zenith_text_black.png" alt="Zenith Seed Logo" loading="lazy" class="absolute inset-0 w-full h-full object-cover object-center mix-blend-screen scale-95 group-hover:scale-110 transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)]" />
-
                     <div class="absolute inset-0 bg-[var(--color-accent)] opacity-5 mix-blend-overlay pointer-events-none group-hover:opacity-0 transition-opacity duration-700 ease-[cubic-bezier(0.16,1,0.3,1)]"></div>
                 </div>
                 <div class="p-6 sm:px-8 md:px-10 md:py-8 flex flex-col gap-3 flex-grow">
-                    <span class="font-mono text-[28px] font-bold text-[var(--color-accent)]">02</span>
-                    <h3 class="font-mono font-bold text-base text-[var(--color-text)]">servidor vps/</h3>
-                    <p data-scramble class="font-body text-[13px] text-[var(--color-text-muted)] leading-[1.5] w-full">servidor privado virtual configurado desde cero con linux. hosting de aplicaciones web, servidor de minecraft y otros servicios.</p>
+                    <span class="font-mono text-[28px] font-bold text-[var(--color-accent)]">03</span>
+                    <h3 class="font-mono font-bold text-base text-[var(--color-text)]">Servidor VPS</h3>
+                    <p data-scramble class="font-body text-[13px] text-[var(--color-text-muted)] leading-[1.5] w-full">Servidor privado virtual configurado desde cero con Linux. Hosting de aplicaciones web, servidor de Minecraft y otros servicios.</p>
                     <div class="flex gap-2 mt-auto">
-                        <span class="text-[11px] font-mono text-[var(--color-accent)]">[linux]</span>
-                        <span class="text-[11px] font-mono text-[var(--color-accent)]">[docker]</span>
-                        <span class="text-[11px] font-mono text-[var(--color-accent)]">[nginx]</span>
+                        <span class="text-[11px] font-mono text-[var(--color-accent)]">[Linux]</span>
+                        <span class="text-[11px] font-mono text-[var(--color-accent)]">[Docker]</span>
+                        <span class="text-[11px] font-mono text-[var(--color-accent)]">[Nginx]</span>
                     </div>
                 </div>
             </div>
 
-            <!-- Right Project - Minecraft Server -->
             <a href="/projects/minecraft" class="cursor-target block border border-[var(--color-stroke)] group hover:border-[var(--color-accent)] transition-colors flex flex-col backdrop-blur-sm" style="background-color: color-mix(in srgb, var(--color-surface), transparent 70%);">
                 <div class="h-[200px] w-full bg-[#050505] relative overflow-hidden flex-shrink-0 flex items-center justify-center border-b border-[var(--color-stroke)] group-hover:border-[var(--color-accent)]/50 transition-colors group">
-                    <!-- Fondo base (Luminoso pero oscuro que se aleja) sin opacidades ni gradientes CSS -->
                     <img src="/assets/minecraft/minecraft_bg_luminous.png" alt="Minecraft Night Background" loading="lazy" class="absolute inset-0 w-full h-full object-cover opacity-100 scale-110 group-hover:scale-100 transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)]" />
-
-                    <!-- Icono Minecraft sutil -->
                     <img src="/icons/minecraft/diamond_pickaxe.png" class="absolute top-4 right-4 w-8 h-8 opacity-40 [image-rendering:pixelated] pointer-events-none" alt="" />
-
-                    <!-- Estado: proyecto cerrado -->
-                    <span class="absolute top-4 left-4 z-30 font-mono text-[10px] font-bold uppercase tracking-wide text-[#E8E8E8] bg-black/60 border border-white/20 px-2 py-1">cerrado</span>
-
+                    <span class="absolute top-4 left-4 z-30 font-mono text-[10px] font-bold uppercase tracking-wide text-[#E8E8E8] bg-black/60 border border-white/20 px-2 py-1">Cerrado</span>
                     <div class="absolute inset-0 bg-[var(--color-accent)] opacity-10 mix-blend-overlay pointer-events-none group-hover:opacity-0 transition-opacity duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] z-20"></div>
                 </div>
                 <div class="p-6 sm:px-8 md:px-10 md:py-8 flex flex-col gap-3 flex-grow">
-                    <span class="font-mono text-[28px] font-bold text-[var(--color-accent)]">03</span>
-                    <h3 class="font-mono font-bold text-base text-[var(--color-text)]">minecraft_server/</h3>
-                    <p data-scramble class="font-body text-[13px] text-[var(--color-text-muted)] leading-[1.5] w-full">servidor de minecraft que estuvo desplegado en el vps: plugins, optimización de rendimiento y gestión de comunidad. cerrado, dejamos de jugar.</p>
+                    <span class="font-mono text-[28px] font-bold text-[var(--color-accent)]">04</span>
+                    <h3 class="font-mono font-bold text-base text-[var(--color-text)]">Minecraft Server</h3>
+                    <p data-scramble class="font-body text-[13px] text-[var(--color-text-muted)] leading-[1.5] w-full">Servidor de Minecraft que estuvo desplegado en el VPS: plugins, optimización de rendimiento y gestión de comunidad. Cerrado, dejamos de jugar.</p>
                     <div class="flex gap-2 mt-auto">
-                        <span class="text-[11px] font-mono text-[var(--color-accent)]">[java]</span>
-                        <span class="text-[11px] font-mono text-[#C76D2B]">[forge]</span>
-                        <span class="text-[11px] font-mono text-[var(--color-accent)]">[voicechat]</span>
-                        <span class="text-[11px] font-mono text-[var(--color-accent)]">[mods]</span>
-                        <span class="text-[11px] font-mono text-[var(--color-accent)]">[scripts]</span>
+                        <span class="text-[11px] font-mono text-[var(--color-accent)]">[Java]</span>
+                        <span class="text-[11px] font-mono text-[#C76D2B]">[Forge]</span>
+                        <span class="text-[11px] font-mono text-[var(--color-accent)]">[Voicechat]</span>
+                        <span class="text-[11px] font-mono text-[var(--color-accent)]">[Mods]</span>
+                        <span class="text-[11px] font-mono text-[var(--color-accent)]">[Scripts]</span>
                     </div>
                 </div>
             </a>
         </div>
-
-        <!-- Row 3: Full Width Project - DATA-X -->
-        <a href="https://datax.castroalonso.com" target="_blank" rel="noopener" class="cursor-target block w-full border border-[var(--color-stroke)] group hover:border-[var(--color-accent)] transition-colors backdrop-blur-sm" style="background-color: color-mix(in srgb, var(--color-surface), transparent 70%);">
-            <div class="p-6 sm:px-8 md:px-10 md:py-8 flex flex-col gap-3">
-                <span class="font-mono text-[28px] font-bold text-[var(--color-accent)]">04</span>
-                <h3 class="font-mono font-bold text-base text-[var(--color-text)] group-hover:text-[var(--color-accent)] transition-colors">data-x/ - cumplimiento normativo</h3>
-                <p data-scramble class="font-body text-[13px] text-[var(--color-text-muted)] leading-[1.5] w-full">motor de cumplimiento normativo (BOE/UNE) con RAG propio: chunking semántico, embeddings y retrieval implementados sin frameworks. cliente LLM multi-modelo vía openrouter (claude, gemini, llama, deepseek) con observabilidad opentelemetry. monorepo: IA en python/fastapi, backend java/quarkus (auth MFA, JWT, billing, conector dataspace gaia-x/IDS), aws lambda y frontend react/ts. programador principal, despliegue completo en AWS.</p>
-                <div class="flex gap-2 mt-2 flex-wrap">
-                    <span class="text-[11px] font-mono text-[#F59E0B]">[python]</span>
-                    <span class="text-[11px] font-mono text-[#009688]">[fastapi]</span>
-                    <span class="text-[11px] font-mono text-[var(--color-accent)]">[rag]</span>
-                    <span class="text-[11px] font-mono text-[var(--color-accent)]">[openrouter]</span>
-                    <span class="text-[11px] font-mono text-[#4695EB]">[quarkus]</span>
-                    <span class="text-[11px] font-mono text-[#FF9900]">[aws]</span>
-                    <span class="text-[11px] font-mono text-[var(--color-text-muted)]">[gaia-x/ids]</span>
-                </div>
-            </div>
-        </a>
     </div>
 </section>
