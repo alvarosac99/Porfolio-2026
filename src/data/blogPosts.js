@@ -9,7 +9,7 @@ export const posts = [
         cover: '/assets/blog/terraria-espada-zenith/base-cofres.png',
         readingMin: 4,
         color: 'pla',
-        titular: ['ZENITH,', 'LA ESPADA', 'DE TERRARIA'],
+        titular: ['ZENITH', 'LA ESPADA', 'DE TERRARIA'],
         lee: 'TERRARIA',
         tarjeta: {
             antes: 'La espada de',
