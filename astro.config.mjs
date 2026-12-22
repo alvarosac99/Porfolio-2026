@@ -9,7 +9,7 @@ export default defineConfig({
   site: 'https://zenithseed.dev',
   // El porfolio y la portada son ahora la misma página
   redirects: { '/porfolio': '/' },
-  adapter: vercel(),
+  adapter: vercel({ webAnalytics: { enabled: true } }),
 
   vite: {
     plugins: [tailwindcss()],
