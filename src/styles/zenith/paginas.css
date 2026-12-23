@@ -68,7 +68,7 @@
 .lectura figure.fig-left{float:left;margin-right:30px}.lectura figure.fig-right{float:right;margin-left:30px}
 .lectura figure.fig-lg{max-width:min(440px,56%)}.lectura figure.fig-sm{max-width:240px}.lectura figure.fig-xs{max-width:190px}.lectura figure.fig-xxs{max-width:160px}
 .lectura figure.fig-inline{max-width:460px;margin-inline:auto}
-.lectura figure.fig-cutout img{width:auto;max-width:100%;margin-inline:auto}
+.lectura figure.fig-cutout img{margin-inline:auto}
 @media(min-width:1100px){.lectura figure.fig-left{margin-left:-90px}.lectura figure.fig-right{margin-right:-90px}
 .lectura figure.fig-full{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,8fr) minmax(0,3fr);gap:28px;align-items:end}}
 @media(max-width:640px){.lectura figure.fig-left,.lectura figure.fig-right{float:none;max-width:100%;margin:1.2em 0 1.6em}.lectura figure.fig-cutout{max-width:72%;margin-inline:auto}}
