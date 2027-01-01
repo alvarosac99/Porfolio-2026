@@ -1,22 +1,10 @@
 /* Portada: la semilla, los proyectos en órbita y las tecnologías. */
 import { EXT } from "./formas.js";
-import { medir, ancho, poner, Esquiva } from "./letras.js";
+import { medir, ancho, poner, resolver, Esquiva, Fija } from "./letras.js";
 import { $, $$, raiz, mix, cl, ss, rebote, css, CLARO, AZUL, NAR, PLATA, NOCHE, tinta, calma, W, H, movil, medidas, cv, mano, fondo, nav, esc, mundo, mat, matO, obj, sx, sy, pon, situar, despertar, arrancar } from "./nucleo.js";
 
 /* ---------- Tecnologías: la elegida se ensancha y las demás le hacen sitio ---------- */
-const TEC = {
-  Python: "El lenguaje con el que más scripts he escrito. Me sirve para probar cosas rápido y para levantar proyectos complejos.",
-  SQL: "Preparar consultas es como resolver un puzle. De hecho hay videojuegos enteros sobre eso, y son muy divertidos.",
-  Docker: "Me encanta. Aísla las dependencias de proyectos grandes, y la cantidad de imágenes de la comunidad lo hace imprescindible si te gusta trastear.",
-  Java: "Al principio lo odié. Con el tiempo le vi la gracia: sigue siendo la base de mucho software útil.",
-  TypeScript: "Hoy por hoy es el que más uso. Con React tiene mucho más sentido para mí.",
-  React: "Es el foco de muchos de mis proyectos. Me resulta sencillo montar páginas bonitas y con sentido.",
-  Django: "Con Django empecé a programar en serio. Fue la base de GameS y le tengo cariño.",
-  Linux: "Al principio asustaba. Probé Mint, me enamoré, y luego roté por distros ligeras y especializadas.",
-  PHP: "Lo aprendí a las malas, arreglando y ampliando proyectos antiguos que ya funcionaban en alguna empresa.",
-  Nginx: "La pieza que pongo delante de mis servidores. Deja el resto del stack respirando tranquilo.",
-  Cloudflare: "Me parece genial, sobre todo su plan gratuito. Permite dar los primeros pasos sin gastar apenas nada."
-};
+const TEC = JSON.parse($("opiniones").textContent);
 let filas = [], elegida = "Python", tecViva = false;
 function montarTec() {
   const g = movil ? [["Python", "SQL"], ["Docker", "Java"], ["TypeScript"], ["React", "Django"], ["Linux", "PHP"], ["Nginx", "Cloudflare"]] : [["Python", "SQL", "Docker"], ["TypeScript", "React", "Java"], ["Django", "Linux", "PHP"], ["Nginx", "Cloudflare"]];
@@ -37,7 +25,7 @@ function objetivosTec(ya) {
 $("tec").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; elegida = b.id.slice(2); for (const x of $$("#tec button")) x.setAttribute("aria-pressed", x === b); $("op").textContent = TEC[elegida]; objetivosTec(); despertar(); });
 
 /* ---------- Medidas ---------- */
-const nombre = new Esquiva($("nombre")), cierre = new Esquiva($("cierre")), fits = $$(".fit"), paneles = $$(".panel").map(el => ({ el, l: [...el.children].filter(c => !c.classList.contains("vh")), f: [...el.querySelectorAll(".fit")], act: false, t0: 0 }));
+const nombre = new Esquiva($("nombre")), fija = $("cierre").classList.contains("fija"), cierre = fija ? new Fija($("cierre")) : new Esquiva($("cierre")), fits = $$(".fit"), paneles = $$(".panel").map(el => ({ el, l: [...el.children].filter(c => !c.classList.contains("vh")), f: [...el.querySelectorAll(".fit")], act: false, t0: 0 }));
 const N = paneles.length, hitos = $("hitos"), orb = $("orb");
 hitos.innerHTML = paneles.map(() => "<circle r='5'/>").join("");
 let K = [], T0, T1, O, tamTexto = "";
@@ -47,7 +35,8 @@ function colocar() {
   const an = $("nombre").parentNode, pad = parseFloat(getComputedStyle(an).paddingLeft), col = W - pad * 2;
   nombre.ajustar(col, movil ? H * .44 : H * .72, movil ? 80 : 62, .86); nombre.x = pad;
   cierre.ajustar(col, movil ? H * .4 : H * .7, movil ? 78 : 70, .86); cierre.x = pad;
-  for (const f of fits) { const c = f.closest(".panel") ? f.closest(".panel").clientWidth : col; let fs = c / ancho(f.textContent, +f.dataset.w); f.style.fontSize = fs + "px"; poner(f, +f.dataset.w); }
+  for (const f of fits) { const c = f.closest(".panel") ? f.closest(".panel").clientWidth : col; if (!f.dataset.w) f.dataset.w = Math.round(Math.max(60, resolver(f.textContent, cl(f.textContent.length * .6, 5.4, 9))[0]));   // sin anchura a mano: cuanto más corto el texto, más alta la línea
+    const fs = Math.min(c / ancho(f.textContent, +f.dataset.w), c * (fija ? .125 : .3)); f.style.fontSize = fs + "px"; poner(f, +f.dataset.w); }
   montarTec();
   const top = e => e.getBoundingClientRect().top + scrollY, tr = $("proyectos");
   T0 = top(tr); T1 = T0 + tr.offsetHeight - H; nombre.y = top($("nombre")); cierre.y = top($("cierre"));
@@ -58,12 +47,12 @@ function colocar() {
   const paso = (T1 - T0) / (N - 1), qs = top($("quien")), co = top($("contacto")), fin = raiz.scrollHeight - H;
   const l2 = nombre.lineas[1], hs = movil ? Math.min(W * .33, H * .155) : Math.min(l2.h * 1.02, W * .15);
   const pieY = top(document.querySelector(".pie")), base = nombre.y + nombre.alto; const hm = Math.min(hs, (pieY - base) / 1.75);
-  mundo.suelo = Math.max(6, pieY - (movil ? (base + pieY) / 2 : nombre.y + l2.y + l2.h * .52) - (movil ? hm : hs) * .92); const sLogo = movil ? W * .44 / 1.31 : os * .98, cs = movil ? hs * 1.05 : Math.min(cierre.lineas[1].h * .98, W * .15);
+  mundo.suelo = Math.max(6, pieY - (movil ? (base + pieY) / 2 : nombre.y + l2.y + l2.h * .52) - (movil ? hm : hs) * .92); const sLogo = movil ? W * .44 / 1.31 : os * .98, cs = movil ? hs * 1.05 : Math.min(fija ? H * .24 : cierre.lineas[1].h * .98, W * .15);
   K = [{ y: 0, k: 0, bg: CLARO, x: movil ? W * .5 : W - pad - hs, Y: movil ? (base + pieY) / 2 : nombre.y + l2.y + l2.h * .52, s: movil ? hm : hs },
     ...[[1, AZUL, sLogo], [2, NAR, os], [3, PLATA, os], [4, NOCHE, os]].map(([k, bg, s], i) => { const q = { y: T0 + paso * i, k, bg, x: ox, Y: oy, s }, P = paneles[i]; if (movil) { const libreY = H - P.h - 88, alto = k === 1 ? W * .4 : s * 2.3; if (alto > libreY && k > 1) q.s = Math.max(46, libreY / 2.3); q.Y = 62 + Math.max(libreY * .5, Math.min(oy - 62, libreY * .55)); P.pie = Math.min(H - P.h - 16, q.Y + (k === 1 ? W * .2 : q.s * 1.15) + Math.max(8, (H - q.Y - (k === 1 ? W * .2 : q.s * 1.15) - P.h) * .42)); } return q; }),
     { y: qs - H * .55, k: -1, bg: CLARO, x: ox, Y: oy, s: os },
     { y: co - H * .8, k: -1, bg: CLARO, x: W * .5, Y: H * .5, s: cs },
-    { y: fin, k: 0, bg: NAR, x: movil ? W * .5 : pad + col * .62, Y: movil ? (cierre.y - fin) * .52 : cierre.y - fin + cierre.lineas[0].y + cierre.lineas[0].h * .6, s: cs }];
+    { y: fin, k: 0, bg: NAR, x: movil || fija ? W * .5 : pad + col * .62, Y: movil || fija ? (cierre.y - fin) * .52 : cierre.y - fin + cierre.lineas[0].y + cierre.lineas[0].h * .6, s: cs }];
   $$(".parada").forEach(e => e.remove()); paneles.forEach((_, i) => { const d = document.createElement("div"); d.className = "parada"; if (i === N - 1) d.id = "experiencia"; d.style.top = paso * i + "px"; tr.append(d); });
   if (movil) fondo.style.cssText = `inset:auto;left:-30vw;top:0;width:160vw;height:${H + 260}px;border-radius:50% 50% 0 0/130px 130px 0 0;will-change:transform;visibility:hidden`; else fondo.style.cssText = "visibility:hidden";
   topeLinks = top($("enlaces")); topePie = pieY; yAnt = -1;
@@ -106,7 +95,7 @@ function cuadro(t, entero) {
   if (mundo.libre) {
     const C = i === 0 ? nombre : cierre, S = s, entra = i === 0 && !calma, hueca = entra ? ss(0, .9, t - nace) : 1; s *= aprieta * hueca; if (!movil) x += S * (1 - hueca);   // el hueco se abre desde el borde y empuja las letras poco a poco
     /* Suelo y techo: el párrafo, los enlaces y el menú son paredes */
-    const op0 = i === 0 ? 1 - ss(.3, .5, u) : 1, suelo0 = (i === 0 ? topePie : topeLinks) - y - 6; for (let q = 0; q < 2; q++) { s = Math.min(s, C.cabe(Y + y - C.y - s * .04, s)); Y = mix(Y, Math.min(Y, suelo0 - s * .92), op0); if (i !== 0 || u < .04) Y = Math.max(Y, 62 + s * 1.02); }
+    const op0 = i === 0 ? 1 - ss(.3, .5, u) : 1, suelo0 = (i === 0 ? topePie : fija ? cierre.y : topeLinks) - y - 6; for (let q = 0; q < 2; q++) { s = Math.min(s, C.cabe(Y + y - C.y - s * .04, s)); Y = mix(Y, Math.min(Y, suelo0 - s * .92), op0); if (i !== 0 || u < .04) Y = Math.max(Y, 62 + s * 1.02); }
     const cerca = C.cabe(Y + y - C.y, S) < S * .995, m = s * .93; x = cl(x, (cerca ? C.x : 6) + m, W - (cerca ? C.x : 6) - m);
     x = cl(x + desvio, m, W - m); const q = C.mover(x - C.x, Y + y - C.y - s * .04, s * .91, s * 1, calma);
     /* Correcciones continuas: con umbrales, la semilla y las letras se perseguían y temblaban */
@@ -120,7 +109,7 @@ function cuadro(t, entero) {
   const pose = [[t * .22, .3], [-.32 + Math.sin(t * .6) * .26, .16 + Math.sin(t * .43) * .08], [-.62 + Math.sin(t * .5) * .28, .3], [.52 + Math.sin(t * .4) * .14, .3], [-.62 + Math.sin(t * .45) * .34, .34]][k];
   const quieto = calma ? .4 : 1, frente = k === 1 || k === 3;
   const G = [[0], [0, 1, 0], [0, 0, 1], [1, 0, 0], [0, 1, 0]], cm = ss(.4, .6, u);
-  const id = i === 0 ? "nombre" : "cierre"; if (k === 0 && esc && !esc.tieneTexto(id)) esc.texto(id, (i === 0 ? nombre : cierre).codigo());
+  const id = i === 0 ? "nombre" : "cierre"; if (k === 0 && esc && !esc.tieneTexto(id)) esc.texto(id, (i === 0 || fija ? nombre : cierre).codigo());
   const ok = esc && esc.dibuja(k, 2 * E * seg.s, { t: calma ? 2 : t, rot: [pose[0] * quieto + obj.gx + sx * (k ? .42 : .8) + (movil ? 0 : spin), pose[1] + obj.gy + sy * .5 - (movil ? spin * (frente ? .55 : 1) : 0)], mat: k === 0 ? mat : G[k], bg: A.bg.map((v, j) => mix(v, B.bg[j], cm)), ink: tinta(seg.bg), texto: id, ola: calma ? .03 : .05 + .16 * (1 - ss(.55, 1, seg === B ? u : 1)) });
   pon(cv, "visibility", ok ? "visible" : "hidden"); return true;
 }
@@ -147,6 +136,13 @@ function moverPaneles(y, t) {
   });
 }
 
+
+/* Idiomas: el menú se cierra al salir de él, y a quien llega a la versión en español con el navegador en otro idioma se le ofrece el suyo */
+{ const d = $("idiomas"), { aqui, lista } = JSON.parse($("lenguas").textContent);
+  addEventListener("click", e => { if (!d.contains(e.target)) d.open = false; }); d.addEventListener("keydown", e => { if (e.key === "Escape" && d.open) { d.open = false; d.firstElementChild.focus(); } });
+  const suyo = l => { const m = new Intl.Locale(l).maximize(), busca = m.language === "zh" ? `zh-${m.script}` : m.language; return lista.find(i => i.lang === busca); };
+  let p; for (const l of navigator.languages || []) { try { if (p = suyo(l)) break; } catch {} }
+  if (p && aqui === "es" && p.lang !== aqui) { const a = document.createElement("a"); a.className = "sugerido"; a.href = p.ruta; a.lang = a.hreflang = p.lang; a.textContent = p.nombre; d.before(a); } }
 
 /* Material de la semilla */
 for (const r of $$("[name=mat]")) r.addEventListener("change", () => { matO.fill(0); matO[+r.value] = 1; obj.wx += .22; despertar(); });

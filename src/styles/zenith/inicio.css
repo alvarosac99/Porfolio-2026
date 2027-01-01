@@ -45,3 +45,25 @@
 .fin{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:26px;gap:26px}
 .fin>div{position:relative;z-index:6;display:flex;flex-wrap:wrap;gap:0 30px;font-weight:650;font-size:clamp(17px,1.5vw,21px)}
 .fin>div a{min-height:44px;display:inline-flex;align-items:center}
+
+/* Idiomas */
+.mandos{display:flex;flex-wrap:wrap;align-items:center;gap:0 20px;position:relative;z-index:8}
+.idiomas{margin-inline-start:auto;font-weight:600}
+.idiomas summary{cursor:pointer;min-height:44px;display:flex;align-items:center;gap:.4em;list-style:none;white-space:nowrap}
+.idiomas summary::-webkit-details-marker{display:none}
+.idiomas summary::after{content:"";width:.42em;height:.42em;border:solid currentColor;border-width:2.5px 2.5px 0 0;transform:translateY(.12em) rotate(-45deg)}
+.idiomas[open] summary::after{transform:translateY(-.12em) rotate(135deg)}
+.idiomas ul{position:absolute;inset-inline-end:0;bottom:100%;list-style:none;background:#17121d;color:#fff;padding:10px 20px;display:grid;grid-template-columns:repeat(2,max-content);gap:0 30px}
+.idiomas li a{display:flex;align-items:center;min-height:44px;text-decoration:none;white-space:nowrap}
+.idiomas li a:hover,.idiomas li a[aria-current]{text-decoration:underline;text-decoration-thickness:3px}
+.sugerido{display:inline-flex;align-items:center;min-height:44px;font-weight:600;white-space:nowrap}
+.movil .mandos{width:100%;gap:0 14px}.movil .mandos .mat{gap:14px;margin-inline-end:auto}
+.blog .en-es{display:block;font-size:16px;margin-top:6px;opacity:.75}
+.fin .fija{font-size:clamp(44px,10.5vw,170px);line-height:1.2;text-wrap:balance}
+/* Escrituras sin mayúsculas ni eje de anchura: necesitan más alto de línea */
+:is(:lang(zh),:lang(ko),:lang(bn),:lang(ur)) :is(.panel,.blog) .fit{height:1.2em;line-height:1.2em;margin:0}
+:lang(ur) :is(.panel,.blog) .fit{height:1.45em;line-height:1.45em}
+:lang(vi) :is(.panel,.blog) .fit{height:1em;line-height:1em;margin:.06em 0 .08em}
+:is(:lang(zh),:lang(ko)) :is(.quien .t,.fija){letter-spacing:0}
+:lang(ko) body{word-break:keep-all}
+:is(:lang(bn),:lang(ur)) .quien .t{letter-spacing:0;line-height:1.4}

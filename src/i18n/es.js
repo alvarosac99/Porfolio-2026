@@ -1,0 +1,35 @@
+/* Textos de la portada. En `paneles` y `posts`, las líneas que empiezan por # van en grande y llenan el ancho;
+   «#62|TEXTO» fija además la anchura de la letra. Lo que va entre asteriscos en `quien` se destaca. */
+export default {
+  nombre: 'Español', og: 'es_ES',
+  titulo: 'Zenithseed, Álvaro Sebastián Acosta',
+  descripcion: 'Desarrollador de backend e IA en Gijón. Proyectos, experiencia, blog y contacto de Álvaro Sebastián Acosta.',
+  menu: { principal: 'Principal', inicio: 'inicio', proyectos: 'Proyectos', docs: 'Docs', blog: 'Blog', contacto: 'Contacto' },
+  idioma: 'Cambiar de idioma', otroIdioma: '',
+  intro: 'Desarrollador de backend e IA en Gijón. Monto el sistema entero, desde el modelo hasta el servidor donde vive.',
+  material: 'Material de la semilla', materiales: ['Cristal', 'Metal', 'Plástico'],
+  secciones: { proyectos: 'Proyectos y experiencia', quien: 'Quién soy', tec: 'Tecnologías y lo que opino de ellas' },
+  abrir: 'Abrir GameS', documentacion: 'Documentación',
+  paneles: [
+    ['Lee la documentación de una empresa y la mide contra', '#62|198 CRITERIOS', 'UNE de gobierno del dato. Programé el', '#150|RAG DESDE CERO', 'sin frameworks, lo desplegué en AWS y lo mantuve', '#70|UN AÑO EN PRODUCCIÓN'],
+    ['#118|GAMES', 'Descubre y ordena tus videojuegos, con', '#66|HISTORIAL DE PRECIOS', 'y recomendaciones. Fue mi proyecto de fin de ciclo, con', '#112|REACT + DJANGO', 'MySQL, Redis y Docker.'],
+    ['#72|MI SERVIDOR', 'Un VPS con Linux que configuré', '#150|DESDE CERO', 'Docker y Nginx reparten el trabajo. Ha llevado mis webs, un Discord y', '#66|SERVIDORES DE JUEGO', 'que se encendían', '#112|AL PEDIRLOS', 'y un agente de OpenClaw que me prepara LinkedIn.'],
+    ['#104|EXPERIENCIA', 'Consultor TI de 2025 a 2026. He aprendido y trabajado con', '#88|SISTEMAS LINUX', 'Ubuntu Server, Proxmox y VMware.', '#134|REDES Y VPN', 'Tailscale para el teletrabajo.', '#84|CIBERSEGURIDAD', 'Bastionado de equipos y cursos del CCN-CERT sobre', '#112|ENS Y AUDITORÍA'],
+  ],
+  quien: ['Programo y mantengo sistemas. Me gusta entender cómo funciona algo por dentro, montarlo y *DEJARLO BIEN*.', 'En casa sigo con mis juegos, mis webs y *MIS SERVIDORES*.'],
+  tec: {
+    Python: 'El lenguaje con el que más scripts he escrito. Me sirve para probar cosas rápido y para levantar proyectos complejos.',
+    SQL: 'Preparar consultas es como resolver un puzle. De hecho hay videojuegos enteros sobre eso, y son muy divertidos.',
+    Docker: 'Me encanta. Aísla las dependencias de proyectos grandes, y la cantidad de imágenes de la comunidad lo hace imprescindible si te gusta trastear.',
+    Java: 'Al principio lo odié. Con el tiempo le vi la gracia: sigue siendo la base de mucho software útil.',
+    TypeScript: 'Hoy por hoy es el que más uso. Con React tiene mucho más sentido para mí.',
+    React: 'Es el foco de muchos de mis proyectos. Me resulta sencillo montar páginas bonitas y con sentido.',
+    Django: 'Con Django empecé a programar en serio. Fue la base de GameS y le tengo cariño.',
+    Linux: 'Al principio asustaba. Probé Mint, me enamoré, y luego roté por distros ligeras y especializadas.',
+    PHP: 'Lo aprendí a las malas, arreglando y ampliando proyectos antiguos que ya funcionaban en alguna empresa.',
+    Nginx: 'La pieza que pongo delante de mis servidores. Deja el resto del stack respirando tranquilo.',
+    Cloudflare: 'Me parece genial, sobre todo su plan gratuito. Permite dar los primeros pasos sin gastar apenas nada.',
+  },
+  posts: {},
+  cierre: ['¿QUÉ', 'MONTAMOS?'],
+};

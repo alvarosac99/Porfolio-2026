@@ -1,37 +1,45 @@
 ---
 import '../styles/zenith/base.css';
+import { idiomas, textos } from '../i18n/index.js';
 
 interface Props {
     title: string;
     description: string;
     imagen?: string;
     tipo?: 'website' | 'article';
+    idioma?: string;
+    /* La página existe en todos los idiomas */
+    traducida?: boolean;
 }
 
-const { title, description, imagen, tipo = 'website' } = Astro.props;
+const { title, description, imagen, tipo = 'website', idioma = 'es', traducida = false } = Astro.props;
+const t = textos(idioma), { lang, ruta: portada } = idiomas.find(i => i.clave === idioma)!;
+const ajeno = idioma === 'es' ? undefined : 'es';
 const url = new URL(Astro.url.pathname, Astro.site);
 const aqui = Astro.url.pathname.replace(/\/$/, '');
 const menu = [
-    { href: '/#proyectos', texto: 'Proyectos' },
-    { href: '/projects/games', texto: 'Docs', activo: aqui.startsWith('/projects') },
-    { href: '/blog', texto: 'Blog', activo: aqui.startsWith('/blog') },
-    { href: '/#contacto', texto: 'Contacto' },
+    { href: `${portada}#proyectos`, texto: t.menu.proyectos },
+    { href: '/projects/games', texto: t.menu.docs, lengua: ajeno, activo: aqui.startsWith('/projects') },
+    { href: '/blog', texto: t.menu.blog, lengua: ajeno, activo: aqui.startsWith('/blog') },
+    { href: `${portada}#contacto`, texto: t.menu.contacto },
 ];
 ---
 
 <!doctype html>
-<html lang="es">
+<html lang={lang} dir={t.dir}>
     <head>
         <meta charset="UTF-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <title>{title}</title>
         <meta name="description" content={description} />
         <link rel="canonical" href={url} />
+        {traducida && idiomas.map(i => <link rel="alternate" hreflang={i.lang} href={new URL(i.ruta, Astro.site)} />)}
+        {traducida && <link rel="alternate" hreflang="x-default" href={new URL('/', Astro.site)} />}
         <meta property="og:type" content={tipo} />
         <meta property="og:title" content={title} />
         <meta property="og:description" content={description} />
         <meta property="og:url" content={url} />
-        <meta property="og:locale" content="es_ES" />
+        <meta property="og:locale" content={t.og} />
         {imagen && <meta property="og:image" content={new URL(imagen, Astro.site)} />}
         <meta name="theme-color" content="#dfdde2" />
         <link rel="icon" type="image/x-icon" href="/favicon.ico" />
@@ -40,9 +48,9 @@ const menu = [
     </head>
     <body>
         <div id="tinta" aria-hidden="true"></div><canvas id="gl" aria-hidden="true"></canvas><div id="mano" aria-hidden="true"></div>
-        <nav class="nav wrap" id="nav" aria-label="Principal">
-            <a href="/" class="pal" id="marca" aria-label="Zenithseed, inicio">Zenithseed</a>
-            <div>{menu.map(m => <a href={m.href} aria-current={m.activo ? 'page' : undefined}>{m.texto}</a>)}</div>
+        <nav class="nav wrap" id="nav" aria-label={t.menu.principal}>
+            <a href={portada} class="pal" id="marca" aria-label={`Zenithseed, ${t.menu.inicio}`}>Zenithseed</a>
+            <div>{menu.map(m => <a href={m.href} hreflang={m.lengua} aria-current={m.activo ? 'page' : undefined}>{m.texto}</a>)}</div>
         </nav>
         <slot />
     </body>

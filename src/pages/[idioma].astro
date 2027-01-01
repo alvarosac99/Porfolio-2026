@@ -1,0 +1,11 @@
+---
+import Portada from '../components/zenith/Portada.astro';
+import { idiomas } from '../i18n/index.js';
+
+export const prerender = true;
+export function getStaticPaths() {
+    return idiomas.filter(i => i.clave !== 'es').map(i => ({ params: { idioma: i.clave } }));
+}
+---
+
+<Portada idioma={Astro.params.idioma} />

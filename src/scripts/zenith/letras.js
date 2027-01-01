@@ -1,12 +1,13 @@
 /* Tipografía elástica: cada línea llena su ancho usando el eje de anchura de la fuente variable,
    y las líneas del nombre abren hueco cuando la semilla pasa por ellas. */
 const EJES = [50, 75, 100, 125, 150], cache = new Map(), clamp = (x, a, b) => Math.min(b, Math.max(a, x));
-let caja;
+let caja, familia;
 /* Mide de golpe todos los textos que harán falta, para no volver a medir al animar */
 export function medir(textos) {
   const nuevos = [...new Set(textos)].filter(t => t && !cache.has(t)); if (!nuevos.length) return;
   caja ||= document.body.appendChild(Object.assign(document.createElement("div"), { ariaHidden: "true", style: "position:absolute;left:0;top:0;visibility:hidden;width:0;height:0;overflow:hidden" }));
-  const el = nuevos.map(t => EJES.map(w => { const s = document.createElement("span"); s.textContent = t; s.style.cssText = `position:absolute;white-space:pre;font:900 100px Elastica;font-variation-settings:"wdth" ${w},"wght" 900`; return s; }));
+  familia ||= getComputedStyle(document.querySelector(".pal")).fontFamily;
+  const el = nuevos.map(t => EJES.map(w => { const s = document.createElement("span"); s.textContent = t; s.style.cssText = `position:absolute;white-space:pre;font:900 100px ${familia};font-variation-settings:"wdth" ${w},"wght" 900`; return s; }));
   caja.append(...el.flat()); nuevos.forEach((t, i) => cache.set(t, el[i].map(s => s.getBoundingClientRect().width / 100))); caja.textContent = "";
 }
 export function ancho(t, w) { const m = cache.get(t); if (!m) return 0; const i = clamp(Math.floor((w - 50) / 25), 0, 3), f = (w - EJES[i]) / 25; return m[i] + (m[i + 1] - m[i]) * f; }
@@ -92,6 +93,14 @@ export class Esquiva {
     for (let j = 0; j < fil; j++) for (let i = 0; i < col; i++) if (d[(j * col + i) * 4 + 3] > 105) x.fillText(G[(i * 7 + j * 13 + (i * j) % 5) % G.length], (i + .5) * N / col, (j + .5) * N / fil);
     return c;
   }
+}
+
+/* Titular normal para escrituras que no se pueden partir en letras sueltas: la semilla se queda encima */
+export class Fija {
+  constructor(el) { this.el = el; this.textos = []; this.lineas = []; this.vivo = false; }
+  ajustar() { this.alto = this.el.offsetHeight; }
+  cabe(cy, s) { return s; }
+  mover() { return { i: 0, d: 0 }; }
 }
 
 /* Titular con marea: cada letra se ensancha cerca del dedo o de la ola y las demás le hacen sitio */

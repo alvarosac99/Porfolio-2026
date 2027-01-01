@@ -56,7 +56,8 @@ let rz; addEventListener("resize", () => { clearTimeout(rz); rz = setTimeout(() 
 
 /* Cada página trae su propio colocar() y su cuadro(t); la escena solo se carga si hace falta */
 export async function arrancar(p, { logo = false, solo } = {}) {
-  await Promise.race([Promise.all([document.fonts.load("900 40px Elastica", "Á"), document.fonts.load("450 17px Texto")]), new Promise(r => setTimeout(r, 3000))]);
+  const muestra = raiz.lang === "vi" ? "ÁẾ" : "Á";          // el vietnamita trae sus letras en otro archivo
+  await Promise.race([Promise.all([document.fonts.load("900 40px Elastica", muestra), document.fonts.load("450 17px Texto", muestra)]), new Promise(r => setTimeout(r, 3000))]);
   pagina = p; p.colocar();
   if (logo || solo != null) {
     const [{ crearEscena }, L] = await Promise.all([import("./escena.js"), logo ? import("./logo.json") : null]);

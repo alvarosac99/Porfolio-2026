@@ -1,0 +1,72 @@
+---
+import Zenith from '../../layouts/Zenith.astro';
+import '../../styles/zenith/inicio.css';
+import { posts } from '../../data/blogPosts.js';
+import { vestir } from '../../lib/posts.js';
+import { idiomas, textos, linea } from '../../i18n/index.js';
+
+interface Props {
+    idioma?: string;
+}
+const { idioma = 'es' } = Astro.props;
+const t = textos(idioma), es = idioma === 'es', actual = idiomas.find(i => i.clave === idioma)!;
+const ultimos = posts.slice(0, 3).map(vestir).map(p => ({
+    slug: p.slug,
+    lineas: (t.posts[p.slug] ?? [p.tarjeta.antes, `#${p.tarjeta.ancho}|${p.tarjeta.palabra.join(' ')}`, p.tarjeta.portada]).map(linea),
+}));
+const [datax, games, servidor, experiencia] = t.paneles.map(p => p.map(linea));
+const ajeno = es ? undefined : 'es';
+const quien = t.quien.map(q => q.split('*'));
+const anchos = [72, 118];
+---
+
+<Zenith title={t.titulo} description={t.descripcion} idioma={idioma} traducida>
+<header class="hero wrap" id="inicio">
+<h1 class="esq" id="nombre" dir="ltr" aria-label="Álvaro Sebastián Acosta"><span data-l="ÁLVARO" aria-hidden="true">ÁLVARO</span><span data-l="SEBASTIÁN" aria-hidden="true">SEBASTIÁN</span><span data-l="ACOSTA" aria-hidden="true">ACOSTA</span></h1>
+<div class="pie">
+<p>{t.intro}</p>
+<div class="mandos">
+<fieldset class="mat"><legend class="vh">{t.material}</legend>
+{t.materiales.map((m, i) => <label><input type="radio" name="mat" id={`m${i}`} value={i} checked={i === 0}><span>{m}</span></label>)}
+</fieldset>
+<details class="idiomas" id="idiomas"><summary aria-label={`${t.idioma}: ${t.nombre}`}>{t.nombre}</summary>
+<ul>{idiomas.map(i => <li><a href={i.ruta} lang={i.lang} hreflang={i.lang} aria-current={i.clave === idioma ? 'page' : undefined}>{i.nombre}</a></li>)}</ul></details>
+</div>
+</div>
+</header>
+
+<section class="track" id="proyectos" aria-label={t.secciones.proyectos}>
+<div class="stage">
+<svg aria-hidden="true"><circle id="orb" fill="none" stroke="currentColor" stroke-opacity=".34"></circle><g id="hitos" fill="currentColor"></g></svg>
+<article class="panel"><h2 class="vh">DATA-X</h2>
+{datax.map(l => l.grande ? <p class="fit" data-w={l.ancho}>{l.texto}</p> : <p class="s">{l.texto}</p>)}</article>
+<article class="panel"><h2 class="fit" data-w={games[0].ancho}>{games[0].texto}</h2>
+{games.slice(1).map(l => l.grande ? <p class="fit" data-w={l.ancho}>{l.texto}</p> : <p class="s">{l.texto}</p>)}<a href="https://games.zenithseed.dev">{t.abrir}</a> <a href="/projects/games" hreflang={ajeno} style="margin-inline-start:22px">{t.documentacion}</a></article>
+<article class="panel"><h2 class="fit" data-w={servidor[0].ancho}>{servidor[0].texto}</h2>
+{servidor.slice(1).map(l => l.grande ? <p class="fit" data-w={l.ancho}>{l.texto}</p> : <p class="s">{l.texto}</p>)}<a href="/projects/servidor" hreflang={ajeno}>{t.documentacion}</a></article>
+<article class="panel"><h2 class="fit" data-w={experiencia[0].ancho}>{experiencia[0].texto}</h2>
+{experiencia.slice(1).map(l => l.grande ? <p class="fit" data-w={l.ancho}>{l.texto}</p> : <p class="s" set:html={l.texto.replace('CCN-CERT', '<span style="white-space:nowrap">CCN-CERT</span>')} />)}</article>
+</div>
+</section>
+
+<section class="quien wrap" id="quien" aria-label={t.secciones.quien}>
+<div>{quien.map(([a, b, c], i) => <p class="t">{a}<b class="pal" style={`font-variation-settings:"wdth" ${anchos[i]},"wght" 900`}>{b}</b>{c}</p>)}</div>
+</section>
+<section class="tec wrap" aria-label={t.secciones.tec}><ul id="tec" dir="ltr"></ul><output id="op"></output></section>
+
+<section class="blog wrap" id="ultimos" aria-label={t.menu.blog}>
+{ultimos.map(p => <a href={`/blog/${p.slug}`} hreflang={ajeno}><h3>{p.lineas.map(l => <><span class={l.grande ? 'fit' : 's'} data-w={l.ancho}>{l.texto}</span>{' '}</>)}</h3>{!es && <span class="en-es">{t.otroIdioma}</span>}</a>)}
+</section>
+<footer class="fin wrap" id="contacto">
+{t.fija
+    ? <h2 class="fija" id="cierre">{t.cierre.join(' ')}</h2>
+    : <h2 class="esq" id="cierre" aria-label={t.cierre.join(' ')}>{t.cierre.map(l => <span data-l={l} aria-hidden="true">{l}</span>)}</h2>}
+<div id="enlaces"><a href="mailto:sebas@zenithseed.dev">sebas@zenithseed.dev</a><a href="https://www.linkedin.com/in/alvarosebasac">LinkedIn</a><a href="https://github.com/alvarosac99">GitHub</a></div>
+</footer>
+<script type="application/json" id="opiniones" set:html={JSON.stringify(t.tec).replace(/</g, '\\u003c')} />
+<script type="application/json" id="lenguas" set:html={JSON.stringify({ aqui: actual.lang, lista: idiomas })} />
+</Zenith>
+
+<script>
+    import '../../scripts/zenith/inicio.js';
+</script>
